@@ -10,6 +10,18 @@ This repository is the integrated Stage 6/7 application: the Android platform la
 
 > **Status: integration build.** The engine and UI are wired and the application builds and runs; real transfers work end to end in Kotlin↔Kotlin tests. Public-network cross-platform transfers with the original Python client reached the real mailbox/offer/accept stage in the emulator but did not complete the relay handshake from the test host — see [Known limitations](UI/KNOWN_LIMITATIONS.md). No claim of full cross-platform interoperability is made.
 
+## Install
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+A prebuilt debug APK is attached to the [v0.1.0 release](https://github.com/Bvesroy/wormhole-android-stage6/releases/tag/v0.1.0), with SHA-256 in `SHA256SUMS.txt`.
+
+## Usage
+
+The app has six sections: Home, Send, Receive, Transfers, History, and Settings. Home gives one-tap access to Send and Receive; the bottom bar switches sections. See [UI/SCREEN_SPECIFICATIONS.md](UI/SCREEN_SPECIFICATIONS.md) for each screen's state machine and [UI/SEND_WORKFLOW.md](UI/SEND_WORKFLOW.md) / [UI/RECEIVE_WORKFLOW.md](UI/RECEIVE_WORKFLOW.md) for the full flows.
+
 ## What is actually implemented
 
 - **Send**: pick files or a folder with the Android document picker, review the selection, get a real Wormhole code, copy/share it, and stream the data over the mailbox + transit + transfer engines.
