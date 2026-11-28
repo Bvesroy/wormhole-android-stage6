@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stage 6 manifest — CONTRACTS §9 (permissions), §3 (FGS), §6 (share sheet).
+     ASSUMPTION: namespace/applicationId "com.wormhole.android" (CONTRACTS §10 does
+     not fix it). Team B/C/D/E/F classes must use these exact component names. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- CONTRACTS §9: exactly these four permissions. Nothing else. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- No READ/WRITE_EXTERNAL_STORAGE, MANAGE_EXTERNAL_STORAGE, contacts,
+         location, microphone, camera, or accessibility permission (CONTRACTS §9).
+         No BOOT_COMPLETED receiver (CONTRACTS §3: dataSync FGS may not be launched
+         from BOOT_COMPLETED on Android 15). -->
+
+    <application
+        android:name=".application.MainApplication"
+        android:allowBackup="false"
+        android:label="Wormhole"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <!-- ASSUMPTION: icon/theme resources are intentionally not referenced here:
+             no other team owns res/ values or drawables in Stage 6 (see ledger §3).
+             Teams F/D may add them; this manifest stays compile-safe standalone. -->
+
+        <!-- CONTRACTS §3: internal foreground transfer service, dataSync, not exported.
+             Implementation is io.wormhole.android.platform.foreground.TransferForegroundService
+             (Team B1); a fully-qualified android:name is required because the Gradle
+             namespace is com.wormhole.android while platform/** uses io.wormhole.android. -->
+        <service
+            android:name="io.wormhole.android.platform.foreground.TransferForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- CONTRACTS: MAIN/LAUNCHER entry point. Team F owns the Kotlin file;
+             this declaration only — do not create the Kotlin file here. -->
+        <activity
+            android:name="io.wormhole.android.application.MainActivity"
+            android:exported="true"
+            android:label="Wormhole"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- CONTRACTS §6: share-sheet receiver, exported, SEND + SEND_MULTIPLE, */*,
+             DEFAULT category. Persistable URI grants arrive with the intent; no broad
+             storage permission. Team E2 owns ShareIntakeActivity (a ComponentActivity
+             used as the share intake); fully-qualified name bridges the io.wormhole
+             platform package to the com.wormhole.android Gradle namespace. -->
+        <activity
+            android:name="io.wormhole.android.platform.sharing.ShareIntakeActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- CONTRACTS §5: notification actions ACCEPT / REJECT / CANCEL / OPEN.
+             Secure receiver, not exported; PendingIntents use explicit components. -->
+        <receiver
+            android:name="io.wormhole.android.platform.notifications.NotificationActionReceiver"
+            android:exported="false" />
+
+        <!-- No boot receiver. No deep-link intent filters (CONTRACTS §9: deep links disabled). -->
+    </application>
+</manifest>

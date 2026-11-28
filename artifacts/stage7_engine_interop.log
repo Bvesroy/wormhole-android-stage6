@@ -1,0 +1,83 @@
+[14:20:46] === Stage 7 engine interop 2026-11-28T08:50:46Z ===
+[14:20:46] --- build + install ---
+PAYLOAD_SHA256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:20:56] payload sha256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:20:56] --- A: on-device loopback (real mailbox + transit) ---
+[14:21:05] A: PASS
+[14:21:05] --- B: Android send -> Python receive ---
+[14:21:09] B: code obtained
+[14:23:15] B: FAIL py_rc=1 file=none
+[14:23:15] --- C: Python send -> Android receive ---
+[14:23:17] C: code obtained
+[14:25:27] C: FAIL
+	at wormhole.core.transit.TransitEngineImpl.open-c2lCgPk(TransitEngineImpl.kt:170)
+	at wormhole.core.transit.TransitEngineImpl.access$open-c2lCgPk(TransitEngineImpl.kt:64)
+	at wormhole.core.transit.TransitEngineImpl$open$1.invokeSuspend(Unknown Source:20)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:99)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:102)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:111)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:99)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:811)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:715)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+[14:25:27] TOTAL PASS=1 FAIL=2
+RESULT: FAIL
+[14:52:39] === Stage 7 engine interop 2026-11-28T09:22:39Z ===
+[14:52:39] --- build + install ---
+PAYLOAD_SHA256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:52:45] payload sha256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:52:45] --- A: on-device loopback (real mailbox + transit) ---
+[14:52:54] A: PASS
+[14:52:54] --- B: Android send -> Python receive ---
+[14:52:56] B: code obtained
+[14:52:58] B: FAIL py_rc=0 file=/var/folders/_5/qk9tkd653n9dnvt9mbvf3r500000gn/T/tmp.B1baGTkG5O/recvB/interop-external.bin
+[14:52:58] --- C: Python send -> Android receive ---
+[14:52:59] C: code obtained
+[14:53:02] C: FAIL
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+io.wormhole.android.engine.EngineInteropTest:
+INSTRUMENTATION_STATUS: test=receiveFromExternalPythonSenderIfCodeProvided
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=io.wormhole.android.engine.EngineInteropTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=receiveFromExternalPythonSenderIfCodeProvided
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.766
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+[14:53:02] TOTAL PASS=1 FAIL=2
+RESULT: FAIL
+[14:54:19] === Stage 7 engine interop 2026-11-28T09:24:19Z ===
+[14:54:19] --- build + install ---
+PAYLOAD_SHA256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:54:26] payload sha256=24d4feffed52ef4454c5d46931590d960d2314c1f1bf02e4a374b647af6269fb
+[14:54:26] --- A: on-device loopback (real mailbox + transit) ---
+[14:54:35] A: PASS
+[14:54:35] --- B: Android send -> Python receive ---
+[14:54:38] B: code obtained
+[14:54:38] B: expected payload sha256=e05202e0c81b95d2b6f8a2429addff753920387a01f52c2686bc3aac00620562
+[14:54:40] B: PASS (python received, sha256 equal)
+[14:54:40] --- C: Python send -> Android receive ---
+[14:54:41] C: code obtained
+[14:54:43] C: PASS
+[14:54:43] TOTAL PASS=3 FAIL=0
+RESULT: PASS

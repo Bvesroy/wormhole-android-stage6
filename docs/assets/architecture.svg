@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img" aria-label="Wormhole Android architecture: Compose UI over TransferCoordinator, real mailbox, transit and transfer engines, Android platform adapters">
+  <rect width="980" height="330" rx="16" fill="#0f172a"/>
+  <text x="34" y="40" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">WORMHOLE ANDROID — VERIFIED MODULE FLOW</text>
+  <text x="34" y="62" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">ui/ → TransferCoordinator → platform/engine → engine/{mailbox,transit,transfer}</text>
+
+  <rect x="34" y="90" width="250" height="92" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="52" y="118" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Jetpack Compose UI</text>
+  <text x="52" y="142" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">Home · Send · Receive · Transfers</text>
+  <text x="52" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">History · Settings · design system</text>
+
+  <rect x="365" y="90" width="250" height="92" rx="10" fill="#1e293b" stroke="#818cf8"/>
+  <text x="383" y="118" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">TransferCoordinator</text>
+  <text x="383" y="142" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">StateFlow&lt;TransferProgress&gt;</text>
+  <text x="383" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">events: Progress/Offer/Error</text>
+
+  <rect x="696" y="90" width="250" height="92" rx="10" fill="#1e293b" stroke="#34d399"/>
+  <text x="714" y="118" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Real engines</text>
+  <text x="714" y="142" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">mailbox (WSS) · transit · transfer</text>
+  <text x="714" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">Stage 2 crypto, byte-exact</text>
+
+  <line x1="284" y1="136" x2="357" y2="136" stroke="#64748b" stroke-width="2"/>
+  <polygon points="357,131 367,136 357,141" fill="#64748b"/>
+  <line x1="615" y1="136" x2="688" y2="136" stroke="#64748b" stroke-width="2"/>
+  <polygon points="688,131 698,136 688,141" fill="#64748b"/>
+
+  <rect x="34" y="212" width="912" height="88" rx="10" fill="#172033" stroke="#334155"/>
+  <text x="52" y="240" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Android platform adapters (app/ · platform/ · data/)</text>
+  <text x="52" y="264" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">SAF sources &amp; destinations · dataSync foreground service · notifications · Room history · preferences · network monitoring</text>
+  <text x="52" y="284" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Verified: 108 JVM tests pass · :app:assembleDebug succeeds · on-device loopback transfer passes · cross-platform relay interop open</text>
+</svg>

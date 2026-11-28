@@ -1,0 +1,36 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+*.swp
+*.swo
+*~
+.idea/
+
+# Secrets and local configuration
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+
+# Java / Kotlin
+build/
+target/
+.gradle/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+
+# Local tooling and machine-specific configuration
+.gitsy/
+local.properties
+.kotlin/
